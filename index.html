@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="page_title">นางสาวนัชนันทน์ นอใหม่ — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FFFDF6;
+  --surface: #FFFFFF;
+  --yellow: #FFD84D;
+  --yellow-soft: #FFF5CC;
+  --yellow-deep: #E5A900;
+  --ink: #252320;
+  --muted: #67625A;
+  --border: #EFE4C2;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Noto Sans Thai", "Fredoka", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.7;
+  background-image: radial-gradient(#F2E5BE 1.1px, transparent 1.1px);
+  background-size: 26px 26px;
+}
+
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+/* Nav */
+nav {
+  position: sticky; top: 0; z-index: 30;
+  background: rgba(255, 253, 246, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid var(--border);
+}
+nav .wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px; padding: 12px 20px;
+}
+.brand {
+  font-family: "Fredoka", "Noto Sans Thai", sans-serif;
+  font-weight: 600; font-size: 1.1rem;
+  display: flex; align-items: center; gap: 8px;
+}
+.dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--yellow); border: 2px solid var(--ink);
+}
+.nav-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.nav-right a {
+  text-decoration: none; color: var(--ink); font-size: 0.92rem; font-weight: 500;
+  padding: 5px 11px; border-radius: 999px; transition: background 0.15s;
+}
+.nav-right a:hover { background: var(--yellow-soft); }
+.lang-btn {
+  margin-left: 6px;
+  background: var(--yellow); color: var(--ink);
+  border: 2px solid var(--ink); border-radius: 999px;
+  padding: 5px 14px; font-size: 0.85rem; font-weight: 700;
+  cursor: pointer; box-shadow: 0 2px 0 var(--ink);
+}
+.lang-btn:active { transform: translateY(2px); box-shadow: none; }
+
+/* Hero */
+header { padding: 56px 0 32px; }
+.hero {
+  background: var(--surface);
+  border: 2.5px solid var(--ink);
+  border-radius: 26px;
+  padding: 36px;
+  box-shadow: 7px 7px 0 var(--yellow);
+}
+.hero-profile { display: flex; align-items: center; gap: 28px; margin-bottom: 20px; }
+.profile-photo {
+  display: block; flex: 0 0 172px; width: 172px; height: 220px;
+  object-fit: cover; object-position: center 60%;
+  border: 2.5px solid var(--ink); border-radius: 20px;
+  background: var(--yellow-soft); box-shadow: 4px 4px 0 var(--yellow);
+}
+.hero-details { min-width: 0; }
+.pill {
+  display: inline-block;
+  background: var(--yellow-soft); border: 2px solid var(--ink);
+  border-radius: 999px; padding: 4px 14px;
+  font-size: 0.86rem; font-weight: 600; margin-bottom: 14px;
+}
+h1 {
+  font-family: "Fredoka", "Noto Sans Thai", sans-serif;
+  font-size: clamp(2rem, 4.8vw, 3rem); line-height: 1.18;
+}
+.sub { color: var(--muted); font-size: 1.05rem; margin: 6px 0 16px; font-weight: 500; }
+.hero p { max-width: 720px; font-size: 0.98rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  text-decoration: none; color: var(--ink); background: var(--surface);
+  border: 2px solid var(--ink); border-radius: 12px;
+  padding: 9px 18px; font-weight: 600; font-size: 0.92rem;
+  box-shadow: 0 3px 0 var(--ink); transition: transform 0.12s;
+}
+.btn.primary { background: var(--yellow); }
+.btn:hover { transform: translateY(-2px); }
+
+/* Sections */
+section { padding: 44px 0; scroll-margin-top: 64px; }
+.sec-title {
+  font-family: "Fredoka", "Noto Sans Thai", sans-serif;
+  font-size: 1.7rem; margin-bottom: 20px;
+  display: inline-block; position: relative; z-index: 1;
+}
+.sec-title::after {
+  content: ""; position: absolute; left: -4px; right: -4px; bottom: 2px;
+  height: 11px; background: var(--yellow); border-radius: 6px; z-index: -1;
+}
+
+/* Projects */
+.project {
+  background: var(--surface);
+  border: 2.5px solid var(--ink);
+  border-radius: 24px;
+  padding: 30px;
+  margin-bottom: 28px;
+  box-shadow: 5px 5px 0 var(--yellow-soft);
+}
+.proj-top {
+  display: flex; align-items: baseline; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px; margin-bottom: 8px;
+}
+.badge {
+  display: inline-block; background: var(--yellow); border: 2px solid var(--ink);
+  border-radius: 999px; padding: 2px 12px; font-size: 0.78rem; font-weight: 700;
+}
+.repo-link {
+  display: inline-block; color: var(--ink); background: var(--yellow-soft);
+  border: 2px solid var(--ink); border-radius: 999px;
+  padding: 3px 12px; font-size: 0.82rem; font-weight: 700;
+  text-decoration: none; transition: background 0.15s, transform 0.15s;
+}
+.repo-link:hover { background: var(--yellow); transform: translateY(-2px); }
+.role-note {
+  background: var(--yellow-soft); border-left: 4px solid var(--yellow-deep);
+  padding: 8px 14px; border-radius: 8px; font-size: 0.92rem;
+  font-weight: 600; margin: 10px 0 14px;
+}
+.project h3 { font-size: 1.38rem; line-height: 1.35; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; margin: 10px 0 14px; }
+.tags li {
+  background: var(--bg); border: 1.5px solid var(--border);
+  border-radius: 999px; padding: 3px 12px; font-size: 0.83rem; font-weight: 600;
+}
+.bullets { padding-left: 20px; margin: 8px 0 18px; }
+.bullets li { margin-bottom: 6px; font-size: 0.96rem; }
+
+.shots-label { font-size: 0.9rem; font-weight: 700; color: var(--muted); margin-bottom: 10px; }
+.shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 12px;
+}
+.shots.wide-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+figure { margin: 0; }
+.thumb {
+  display: block; width: 100%; padding: 0; cursor: zoom-in;
+  border: 2px solid var(--ink); border-radius: 14px;
+  overflow: hidden; background: var(--yellow-soft); transition: transform 0.15s;
+}
+.thumb:hover { transform: translateY(-3px); }
+.thumb img { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; }
+.shots.wide-grid .thumb img { aspect-ratio: 16 / 10; }
+figcaption { font-size: 0.8rem; color: var(--muted); text-align: center; margin-top: 5px; }
+
+/* Grid Cards */
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.card {
+  background: var(--surface);
+  border: 2.5px solid var(--ink);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 4px 4px 0 var(--yellow-soft);
+}
+.card h3 { font-size: 1.08rem; margin-bottom: 10px; }
+.card .period { font-size: 0.85rem; font-weight: 700; color: var(--yellow-deep); margin-bottom: 4px; }
+.card p { font-size: 0.93rem; color: var(--muted); }
+.soft-list { list-style: none; display: flex; flex-wrap: wrap; gap: 7px; }
+.soft-list li {
+  background: var(--yellow-soft); border: 1.5px solid var(--ink);
+  border-radius: 999px; padding: 4px 12px; font-size: 0.85rem; font-weight: 600;
+}
+
+/* Contact */
+footer {
+  background: var(--yellow-soft);
+  border-top: 2.5px solid var(--ink);
+  padding: 44px 0 32px;
+  margin-top: 24px;
+}
+.contact-list { list-style: none; display: grid; gap: 6px; font-size: 0.95rem; margin-bottom: 18px; }
+.contact-list a { color: var(--ink); font-weight: 600; }
+footer small { display: block; margin-top: 24px; color: var(--muted); }
+
+dialog {
+  margin: auto; border: 3px solid var(--ink); border-radius: 16px;
+  padding: 8px; max-width: 94vw; max-height: 94vh; background: var(--surface);
+}
+dialog::backdrop { background: rgba(37, 35, 32, 0.72); }
+dialog img { display: block; max-width: 88vw; max-height: 84vh; border-radius: 10px; cursor: zoom-out; }
+
+@media (max-width: 640px) {
+  .hero, .project { padding: 22px 18px; }
+  .hero-profile { align-items: flex-start; gap: 18px; }
+  .profile-photo { flex-basis: 118px; width: 118px; height: 158px; }
+}
+@media (max-width: 420px) {
+  .hero-profile { flex-direction: column; }
+  .profile-photo { flex-basis: auto; width: 142px; height: 180px; }
+  .shots { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span> <span data-i18n="name">นางสาวนัชนันทน์ นอใหม่</span></div>
+    <div class="nav-right">
+      <a href="#projects" data-i18n="nav_projects">โปรเจค</a>
+      <a href="#skills" data-i18n="nav_skills">ทักษะ</a>
+      <a href="#education" data-i18n="nav_edu">การศึกษา</a>
+      <a href="#contact" data-i18n="nav_contact">ติดต่อ</a>
+      <button class="lang-btn" id="langBtn" type="button">EN</button>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-profile">
+        <img class="profile-photo" src="images/me.jpg" alt="นางสาวนัชนันทน์ นอใหม่" data-i18n-alt="name">
+        <div class="hero-details">
+          <span class="pill" data-i18n="pill">Cooperative Education · 1 ก.พ. – 21 พ.ค. 2027</span>
+          <h1 data-i18n="name">นางสาวนัชนันทน์ นอใหม่</h1>
+          <div class="sub" data-i18n="sub">Software Developer · Digital Technology, SUT (GPAX 3.36)</div>
+        </div>
+      </div>
+      <p data-i18n="objective">
+        นักศึกษาเทคโนโลยีดิจิทัลชั้นปีที่ 3 ที่มองหาโอกาสฝึกงานสหกิจศึกษาในตำแหน่ง Application Developer มีประสบการณ์พัฒนาเว็บและแอปพลิเคชันแบบ Full-stack ด้วย React Native, Next.js, TypeScript, Spring Boot และฐานข้อมูล SQL พร้อมส่งมอบโค้ดที่สะอาด ขยายต่อได้ และทำงานร่วมกับทีมได้จริง
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="#projects" data-i18n="btn_proj">ดู 3 โปรเจค</a>
+        <a class="btn" href="https://github.com/nywwwblue" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="mailto:natchanan2950@gmail.com">natchanan2950@gmail.com</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="projects">
+  <div class="wrap">
+    <h2 class="sec-title" data-i18n="sec_projects">ผลงาน (3 Projects)</h2>
+
+    <!-- Project 1 -->
+    <article class="project">
+      <div class="proj-top">
+        <span class="badge">01 · MOBILE APP</span>
+        <a class="repo-link" href="https://github.com/nywwwblue/sut-carrybuddy" target="_blank" rel="noopener noreferrer" data-i18n="repo_link">ดูโค้ดบน GitHub ↗</a>
+      </div>
+      <h3>SUT-CarryBuddy — Peer-to-Peer Campus Delivery Platform</h3>
+      <div class="role-note" data-i18n="p1_role">บทบาท: ทำฟีเจอร์ของผู้รับหิ้ว ออกแบบหน้าบ้าน และเชื่อม API</div>
+      <ul class="tags">
+        <li>React Native (Expo)</li>
+        <li>TypeScript</li>
+        <li>Supabase</li>
+        <li>PostgreSQL (22 Tables)</li>
+        <li>RLS</li>
+      </ul>
+      <ul class="bullets">
+        <li data-i18n="p1_b1">ทำแอปมือถือที่ช่วยให้นักศึกษาในมหาวิทยาลัยฝากเพื่อนซื้อหรือส่งของได้ เชื่อมคนที่ต้องการฝากซื้อกับเพื่อนที่รับหิ้ว</li>
+        <li data-i18n="p1_b2">เพิ่มแชตที่คุยกันได้ทันที ระบบจับคู่เส้นทาง คำนวณค่าหิ้ว และคะแนนความน่าเชื่อถือ พร้อมจัดเก็บข้อมูลบน Supabase และกำหนดสิทธิ์การเข้าถึงข้อมูล</li>
+      </ul>
+      <div class="shots">
+        <figure><button class="thumb" type="button"><img src="images/carrybuddy-1.jpg" alt="SUT-CarryBuddy Switching Mode"></button><figcaption>Runner Flow</figcaption></figure>
+        <figure><button class="thumb" type="button"><img src="images/carrybuddy-2.jpg" alt="SUT-CarryBuddy Route Matching"></button><figcaption>Route Matching</figcaption></figure>
+        <figure><button class="thumb" type="button"><img src="images/carrybuddy-3.jpg" alt="SUT-CarryBuddy Tracking"></button><figcaption>Chat &amp; Tracking</figcaption></figure>
+        <figure><button class="thumb" type="button"><img src="images/carrybuddy-4.jpg" alt="SUT-CarryBuddy Trust Score"></button><figcaption>Trust Score</figcaption></figure>
+      </div>
+    </article>
+
+    <!-- Project 2 -->
+    <article class="project">
+      <div class="proj-top">
+        <span class="badge">02 · WEB APP</span>
+        <a class="repo-link" href="https://github.com/nywwwblue/financial-app" target="_blank" rel="noopener noreferrer" data-i18n="repo_link">ดูโค้ดบน GitHub ↗</a>
+      </div>
+      <h3>Personal Income &amp; Expense Management System</h3>
+      <div class="role-note" data-i18n="p2_role">บทบาท: ทำทั้งหน้าบ้านและหลังบ้าน (Full-stack)</div>
+      <ul class="tags">
+        <li>Next.js</li>
+        <li>React</li>
+        <li>TypeScript</li>
+        <li>CSS</li>
+        <li>Supabase</li>
+        <li>PostgreSQL</li>
+        <li>Recharts</li>
+      </ul>
+      <ul class="bullets">
+        <li data-i18n="p2_b1">ทำเว็บสำหรับจดรายรับ-รายจ่าย ดูสรุปการเงินผ่านกราฟ และติดตามงบประมาณ พร้อมช่วยจัดหมวดหมู่รายการให้อัตโนมัติ</li>
+        <li data-i18n="p2_b2">เชื่อมต่อ Supabase สำหรับเข้าสู่ระบบและจัดเก็บข้อมูล พร้อมทดสอบตามข้อกำหนดหลักทั้ง 13 ข้อ เพื่อเช็กว่าฟังก์ชันสำคัญทำงานได้ครบ</li>
+      </ul>
+      <div class="shots wide-grid">
+        <figure><button class="thumb" type="button"><img src="images/expense-1.jpg" alt="Income Expense Dashboard"></button><figcaption>Dashboard</figcaption></figure>
+        <figure><button class="thumb" type="button"><img src="images/expense-2.jpg" alt="Income Expense Analytics"></button><figcaption>Add item</figcaption></figure>
+        <figure><button class="thumb" type="button"><img src="images/expense-3.jpg" alt="Income Expense Mobile"></button><figcaption>Set a budget</figcaption></figure>
+      </div>
+    </article>
+
+    <!-- Project 3 -->
+    <article class="project">
+      <div class="proj-top">
+        <span class="badge">03 · WEB APP</span>
+        <a class="repo-link" href="https://github.com/nywwwblue/bookstore-C08" target="_blank" rel="noopener noreferrer" data-i18n="repo_link">ดูโค้ดบน GitHub ↗</a>
+      </div>
+      <h3>Online Bookstore System</h3>
+      <div class="role-note" data-i18n="p3_role">บทบาท: ออกแบบ UX/UI ทำหน้าเว็บ และเชื่อมหลังบ้าน・ฐานข้อมูล</div>
+      <ul class="tags">
+        <li>Java 17</li>
+        <li>Spring Boot 3</li>
+        <li>Spring Data JPA</li>
+        <li>MySQL</li>
+      </ul>
+      <ul class="bullets">
+        <li data-i18n="p3_b1">ทำเว็บร้านหนังสือที่ช่วยให้ลูกค้าค้นหา ดูรายละเอียด และสั่งซื้อหนังสือได้ ส่วนผู้ดูแลจัดการรายการหนังสือ สต็อก และบัญชีผู้ใช้ได้</li>
+        <li data-i18n="p3_b2">เพิ่มตะกร้าสินค้า ระบบค้นหาและเรียงลำดับหนังสือ รวมถึงรองรับบทบาทผู้ใช้และโปรโมชันที่แตกต่างกัน</li>
+      </ul>
+      <div class="shots wide-grid">
+        <figure><button class="thumb" type="button"><img src="images/bookstore-1.jpg" alt="Online Bookstore Storefront"></button><figcaption>Home</figcaption></figure>
+        <figure><button class="thumb" type="button"><img src="images/bookstore-2.jpg" alt="Online Bookstore Admin"></button><figcaption>Book detail</figcaption></figure>
+        <figure><button class="thumb" type="button"><img src="images/bookstore-3.jpg" alt="Online Bookstore Checkout"></button><figcaption>Admin dashboard</figcaption></figure>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2 class="sec-title" data-i18n="sec_skills">ทักษะ (Skills)</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Hard Skills</h3>
+        <p><strong data-i18n="sk_lang">Languages:</strong> TypeScript, JavaScript, Java, HTML, CSS, SQL</p>
+        <p><strong data-i18n="sk_fe">Frontend &amp; Mobile:</strong> React, Next.js, React Native (Expo)</p>
+        <p><strong data-i18n="sk_be">Backend &amp; Database:</strong> Spring Boot, Node.js, PostgreSQL, MySQL, Supabase</p>
+        <p><strong data-i18n="sk_tools">Tools:</strong> Git/GitHub, Figma, Jira</p>
+        <p><strong data-i18n="sk_meth">Methodologies:</strong> Agile/Scrum, System Modeling (UML, DFD, ERD)</p>
+      </div>
+      <div class="card">
+        <h3>Soft Skills</h3>
+        <ul class="soft-list">
+          <li>Team Collaboration</li>
+          <li>Problem-Solving</li>
+          <li>Fast Learner</li>
+          <li>Adaptability</li>
+          <li>Cross-functional Communication</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2 class="sec-title" data-i18n="sec_edu">การศึกษา (Education)</h2>
+    <div class="grid-2">
+      <div class="card">
+        <div class="period">2024 – Present</div>
+        <h3>Suranaree University of Technology, Nakhon Ratchasima</h3>
+        <p data-i18n="edu_sut">Bachelor of Information Science in Digital Technology (GPAX: 3.36)</p>
+      </div>
+      <div class="card">
+        <div class="period">2021 – 2023</div>
+        <h3>Boonwattana School, Nakhon Ratchasima</h3>
+        <p data-i18n="edu_bw">High School Diploma (GPAX: 3.80)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div id="contact">
+      <h2 class="sec-title" data-i18n="sec_contact">ติดต่อ (Contact)</h2>
+      <ul class="contact-list">
+        <li>Phone: <a href="tel:0950162950">095-016-2950</a></li>
+        <li>Email: <a href="mailto:natchanan2950@gmail.com">natchanan2950@gmail.com</a></li>
+        <li>GitHub: <a href="https://github.com/nywwwblue" target="_blank" rel="noopener">github.com/nywwwblue</a></li>
+        <li>Address: 99 Moo 10, Chok Chai Subdistrict, Chok Chai District, Nakhon Ratchasima</li>
+      </ul>
+    </div>
+    <small>© 2026 <span data-i18n="name">นางสาวนัชนันทน์ นอใหม่</span> · Cooperative Education (1 Feb – 21 May 2027)</small>
+  </div>
+</footer>
+
+<dialog id="lightbox"><img id="lbImg" alt=""></dialog>
+
+<script>
+const lb = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+document.querySelectorAll('.thumb').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const img = btn.querySelector('img');
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    lb.showModal();
+  });
+});
+lb.addEventListener('click', () => lb.close());
+
+const i18n = {
+  en: {
+    name: "Natchanan Nomai", page_title: "Natchanan Nomai — Portfolio",
+    nav_projects: "Projects", nav_skills: "Skills", nav_edu: "Education", nav_contact: "Contact",
+    pill: "Cooperative Education · 1 Feb – 21 May 2027",
+    sub: "Software Developer · Digital Technology, SUT (GPAX 3.36)",
+    objective: "Third-year Digital Technology student seeking a Cooperative Education internship as an Application Developer. Experienced in developing full-stack web and mobile applications with React Native, Next.js, TypeScript, Spring Boot, and SQL databases. Ready to deliver clean, scalable code and contribute to production teams.",
+    btn_proj: "View 3 Projects",
+    repo_link: "View on GitHub ↗",
+    sec_projects: "Projects", sec_skills: "Skills", sec_edu: "Education", sec_contact: "Contact",
+    p1_role: "Role: Runner features, frontend UI, and API integration",
+    p1_b1: "Built a mobile app that helps students on campus ask a fellow student to pick up and deliver items, making it easier to get what they need.",
+    p1_b2: "Added instant chat, route matching, delivery-fee calculation, and trust scores. The app stores its data in Supabase, with access controls to help keep user information protected.",
+    p2_role: "Role: Full-stack (frontend & backend)",
+    p2_b1: "Created a website for recording income and expenses, viewing spending charts, and keeping track of budgets. It can also sort transactions into categories automatically.",
+    p2_b2: "Connected Supabase for sign-in and data storage, then tested the app against 13 key requirements to check that its main features work as expected.",
+    p3_role: "Role: UX/UI design, frontend, and backend/database integration",
+    p3_b1: "Built an online bookstore where customers can find books, view details, and place orders. Store admins can manage the book collection, stock, and user accounts.",
+    p3_b2: "Added a shopping cart, book search and sorting, and support for different user roles and promotions.",
+    shots_hint: "Place screenshots in images/ (click to enlarge)",
+    sk_lang: "Languages:", sk_fe: "Frontend & Mobile:", sk_be: "Backend & Database:", sk_tools: "Tools:", sk_meth: "Methodologies:",
+    edu_sut: "Bachelor of Information Science in Digital Technology (GPAX: 3.36)",
+    edu_bw: "High School Diploma (GPAX: 3.80)"
+  },
+  th: {
+    name: "นางสาวนัชนันทน์ นอใหม่", page_title: "นางสาวนัชนันทน์ นอใหม่ — Portfolio",
+    nav_projects: "โปรเจค", nav_skills: "ทักษะ", nav_edu: "การศึกษา", nav_contact: "ติดต่อ",
+    pill: "Cooperative Education · 1 ก.พ. – 21 พ.ค.2027",
+    sub: "Software Developer · Digital Technology, SUT (GPAX 3.36)",
+    objective: "นักศึกษาเทคโนโลยีดิจิทัลชั้นปีที่ 3 ที่มองหาโอกาสฝึกงานสหกิจศึกษาในตำแหน่ง Software Developer มีประสบการณ์พัฒนาเว็บและแอปพลิเคชันแบบ Full-stack ด้วย React Native, Next.js, TypeScript, Spring Boot และฐานข้อมูล SQL พร้อมส่งมอบโค้ดที่สะอาด ขยายต่อได้ และทำงานร่วมกับทีมได้จริง",
+    btn_proj: "ดู 3 โปรเจค",
+    repo_link: "ดูโค้ดบน GitHub ↗",
+    sec_projects: "ผลงาน (3 Projects)", sec_skills: "ทักษะ (Skills)", sec_edu: "การศึกษา (Education)", sec_contact: "ติดต่อ (Contact)",
+    p1_role: "บทบาท: ทำฟีเจอร์ของผู้รับหิ้ว ออกแบบหน้าบ้าน และเชื่อม API",
+    p1_b1: "ทำแอปมือถือที่ช่วยให้นักศึกษาในมหาวิทยาลัยฝากเพื่อนซื้อหรือส่งของได้ เชื่อมคนที่ต้องการฝากซื้อกับเพื่อนที่รับหิ้ว",
+    p1_b2: "เพิ่มแชตที่คุยกันได้ทันที ระบบจับคู่เส้นทาง คำนวณค่าหิ้ว และคะแนนความน่าเชื่อถือ พร้อมจัดเก็บข้อมูลบน Supabase และกำหนดสิทธิ์การเข้าถึงข้อมูล",
+    p2_role: "บทบาท: ทำทั้งหน้าบ้านและหลังบ้าน (Full-stack)",
+    p2_b1: "ทำเว็บสำหรับจดรายรับ-รายจ่าย ดูสรุปการเงินผ่านกราฟ และติดตามงบประมาณ พร้อมช่วยจัดหมวดหมู่รายการให้อัตโนมัติ",
+    p2_b2: "เชื่อมต่อ Supabase สำหรับเข้าสู่ระบบและจัดเก็บข้อมูล พร้อมทดสอบตามข้อกำหนดหลักทั้ง 13 ข้อ เพื่อเช็กว่าฟังก์ชันสำคัญทำงานได้ครบ",
+    p3_role: "บทบาท: ออกแบบ UX/UI ทำหน้าเว็บ และเชื่อมหลังบ้าน・ฐานข้อมูล",
+    p3_b1: "ทำเว็บร้านหนังสือที่ช่วยให้ลูกค้าค้นหา ดูรายละเอียด และสั่งซื้อหนังสือได้ ส่วนผู้ดูแลจัดการรายการหนังสือ สต็อก และบัญชีผู้ใช้ได้",
+    p3_b2: "เพิ่มตะกร้าสินค้า ระบบค้นหาและเรียงลำดับหนังสือ รวมถึงรองรับบทบาทผู้ใช้และโปรโมชันที่แตกต่างกัน",
+    shots_hint: "วางรูปในโฟลเดอร์ images/ (คลิกเพื่อขยาย)",
+    sk_lang: "Languages:", sk_fe: "Frontend & Mobile:", sk_be: "Backend & Database:", sk_tools: "Tools:", sk_meth: "Methodologies:",
+    edu_sut: "Bachelor of Information Science in Digital Technology (GPAX: 3.36)",
+    edu_bw: "High School Diploma (GPAX: 3.80)"
+  }
+};
+
+let current = 'th';
+const btn = document.getElementById('langBtn');
+btn.addEventListener('click', () => {
+  current = current === 'th' ? 'en' : 'th';
+  document.documentElement.lang = current;
+  btn.textContent = current === 'th' ? 'EN' : 'TH';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (i18n[current][key]) el.textContent = i18n[current][key];
+  });
+  document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+    const key = el.getAttribute('data-i18n-alt');
+    if (i18n[current][key]) el.setAttribute('alt', i18n[current][key]);
+  });
+});
+</script>
+</body>
+</html>
